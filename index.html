@@ -94,6 +94,7 @@
   .pitch { font-size: 19px; margin: 0 0 10px; }
   ul.facts { margin: 14px 0 0; padding-left: 20px; }
   ul.facts li { margin: 6px 0; }
+  ul.highlights { margin: 0; }
   footer {
     margin-top: 72px;
     padding-top: 24px;
@@ -131,6 +132,20 @@
       <li><a href="https://github.com/eric2612115">GitHub</a></li>
     </ul>
   </header>
+
+  <section>
+    <h2>In short</h2>
+    <div class="card">
+      <ul class="facts highlights">
+        <li>Built Vexi from an empty repo with no funding. It won 1st from both the Uniswap Foundation and 1inch at ETHGlobal Tokyo 2026, and launched 40 days after the first commit.</li>
+        <li>Top 10 of 2,000+ teams at Arbitrum &amp; Robinhood Founder House 2026.</li>
+        <li>Built Landsight in 3 days. The launch post got nearly 600K views on X.</li>
+        <li>Heistproof, my AI that robs checkouts, found real bugs in a PayPal SDK and in a popular open-source shop.</li>
+        <li>Before Vexi, I designed a DeFi options product that passed $100M of volume in two months and grew to 170,000 daily users.</li>
+        <li>I build with AI agents running on several Macs, a Windows PC, my phone and the cloud at once. They build and test through the night; I review and decide.</li>
+      </ul>
+    </div>
+  </section>
 
   <section>
     <h2>Now</h2>
@@ -188,8 +203,73 @@
   </section>
 
   <section>
+    <h2>How I build with AI</h2>
+
+    <div class="card">
+      <h3>AI task board</h3>
+      <span class="tag">In daily use</span>
+      <p>Agents pick up work through GitHub, write and test code while I sleep, and I review and decide.</p>
+    </div>
+
+    <div class="card">
+      <h3>Task manager</h3>
+      <span class="tag">May 2025 · Open source</span>
+      <p>A team task board wired to git repos, with RAG chat over the code, so anyone on the team can ask how the codebase works.</p>
+      <ul class="links">
+        <li><a href="https://github.com/eric2612115/ai-task-manager">Code</a></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Knowledge Forest</h3>
+      <span class="tag">Early 2025 · Open source</span>
+      <p>Agents that dream. It grows a knowledge graph from your conversations with AI, then runs its own reflection cycles: it fixes contradictions, lets stale ideas go dormant and forms higher-level ones.</p>
+      <ul class="links">
+        <li><a href="https://github.com/eric2612115/multi_ai_agent">Backend</a></li>
+        <li><a href="https://github.com/eric2612115/synaptic-forest">Frontend</a></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Vibage</h3>
+      <span class="tag">Open source</span>
+      <p>Agent skills that find which service owns a bug before the agent writes any code. For Claude Code, Cursor and Codex.</p>
+      <ul class="links">
+        <li><a href="https://github.com/eric2612115/vibage-skills">Code</a></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>code-chunker</h3>
+      <span class="tag">Open source</span>
+      <p>Splits a codebase into pieces an LLM can actually read.</p>
+      <ul class="links">
+        <li><a href="https://github.com/eric2612115/code-chunker">Code</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
     <h2>Built this fall</h2>
-    <p class="intro">Around Vexi, from September to December 2026, I kept building. Six of these were hackathon entries for Meta, PayPal and Google&rsquo;s Firebase.</p>
+    <p class="intro">Around Vexi, from September to December 2026, I kept building. Five of them were hackathon entries for Meta and PayPal.</p>
+
+    <div class="card">
+      <h3>MeKnow</h3>
+      <span class="tag">A personal AI on your phone · In development · First version public as WeKnow</span>
+      <p>A personal AI that lives on your phone. It answers from your own notes, calendar and chats with the source and date, checks a bill or a quote before you pay, and keeps anything personal on your own devices. Only a question with nothing private in it goes to a cloud model.</p>
+      <ul class="facts">
+        <li>On-device models: Gemini Nano through Chrome&rsquo;s Prompt API, and Apple&rsquo;s on-device foundation model on iPhone, routed by Firebase AI Logic hybrid inference. Apple Vision and tesseract.js read the paper.</li>
+        <li>Built against prompt injection, in the spirit of the dual-LLM pattern and DeepMind&rsquo;s CaMeL: the model only fills a fixed schema, plain code decides, and text inside a document can raise a warning but never clear one.</li>
+        <li>Evaluated: 50 of 50 labelled quotes and bills judged right with 0 leaks of planted names; 10 of 10 photos of printed bills judged right on an iPhone 17 Pro, with no personal detail reaching any model.</li>
+      </ul>
+      <ul class="links">
+        <li><a href="https://github.com/eric2612115/WeKnow/blob/main/docs/technical-report.md">Technical report</a></li>
+        <li><a href="https://weknow-6092f.web.app">Try WeKnow</a></li>
+        <li><a href="https://youtu.be/DyqlkuLOLyg">Video</a></li>
+        <li><a href="https://github.com/eric2612115/WeKnow">Code</a></li>
+        <li><a href="https://devpost.com/software/weknow">Devpost</a></li>
+      </ul>
+    </div>
 
     <div class="card">
       <h3>Landsight</h3>
@@ -243,18 +323,6 @@
       <p>An older parent's agent can pay bills only inside rules the family set, and the family hears if the parent wanders too far.</p>
     </div>
 
-    <div class="card">
-      <h3>MeKnow</h3>
-      <span class="tag">Firebase #BuildHybridAI · 2026 · first shipped as WeKnow</span>
-      <p>A personal AI that lives on your phone. It answers from your own notes, calendar and chats with the source and date, checks a bill or a quote before you pay, and keeps anything personal on your own devices. Only a question with nothing private in it goes to a cloud model.</p>
-      <p class="proof">With the Wi-Fi switched off, it still caught a bill asking to pay a new account and priced a ten-line repair quote, from the computer alone.</p>
-      <ul class="links">
-        <li><a href="https://weknow-6092f.web.app">Try WeKnow</a></li>
-        <li><a href="https://youtu.be/DyqlkuLOLyg">WeKnow video</a></li>
-        <li><a href="https://github.com/eric2612115/WeKnow">WeKnow code</a></li>
-        <li><a href="https://devpost.com/software/weknow">Devpost</a></li>
-      </ul>
-    </div>
   </section>
 
   <section>
@@ -285,52 +353,6 @@
     </div>
   </section>
 
-  <section>
-    <h2>Tools I build for myself</h2>
-
-    <div class="card">
-      <h3>AI task board</h3>
-      <span class="tag">In daily use</span>
-      <p>Agents pick up work through GitHub, write and test code while I sleep, and I review and decide.</p>
-    </div>
-
-    <div class="card">
-      <h3>Task manager</h3>
-      <span class="tag">May 2025 · Open source</span>
-      <p>A team task board wired to git repos, with RAG chat over the code, so anyone on the team can ask how the codebase works.</p>
-      <ul class="links">
-        <li><a href="https://github.com/eric2612115/ai-task-manager">Code</a></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>Knowledge Forest</h3>
-      <span class="tag">Early 2025 · Open source</span>
-      <p>Agents that dream. It grows a knowledge graph from your conversations with AI, then runs its own reflection cycles: it fixes contradictions, lets stale ideas go dormant and forms higher-level ones.</p>
-      <ul class="links">
-        <li><a href="https://github.com/eric2612115/multi_ai_agent">Backend</a></li>
-        <li><a href="https://github.com/eric2612115/synaptic-forest">Frontend</a></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>Vibage</h3>
-      <span class="tag">Open source</span>
-      <p>Agent skills that find which service owns a bug before the agent writes any code. For Claude Code, Cursor and Codex.</p>
-      <ul class="links">
-        <li><a href="https://github.com/eric2612115/vibage-skills">Code</a></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>code-chunker</h3>
-      <span class="tag">Open source</span>
-      <p>Splits a codebase into pieces an LLM can actually read.</p>
-      <ul class="links">
-        <li><a href="https://github.com/eric2612115/code-chunker">Code</a></li>
-      </ul>
-    </div>
-  </section>
 
   <section>
     <h2>Before</h2>
@@ -344,7 +366,7 @@
 
   <footer>
     <p>Reach me at <a href="mailto:eric.fang@vexi-protocol.ai">eric.fang@vexi-protocol.ai</a> · <a href="https://www.linkedin.com/in/eric-fang-ba5717108/">LinkedIn</a> · <a href="https://github.com/eric2612115">GitHub</a></p>
-    <p>Updated November 2026</p>
+    <p>Updated December 2026</p>
   </footer>
 
 </main>
