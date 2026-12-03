@@ -139,6 +139,7 @@
       <ul class="facts highlights">
         <li>Built Vexi from an empty repo with no funding. It won 1st from both the Uniswap Foundation and 1inch at ETHGlobal Tokyo 2026, and launched 40 days after the first commit.</li>
         <li>Top 10 of 2,000+ teams at Arbitrum &amp; Robinhood Founder House 2026.</li>
+        <li>MeKnow, my on-device personal AI: LoRA-tuned Qwen3.5-2B lifted extraction F1 from 0.66 to 0.93, and a 365-question memory exam came back with 0 invented facts and 0 private-data leaks to the cloud.</li>
         <li>Built Landsight in 3 days. The launch post got nearly 600K views on X.</li>
         <li>Heistproof, my AI that robs checkouts, found real bugs in a PayPal SDK and in a popular open-source shop.</li>
         <li>Before Vexi, I designed a DeFi options product that passed $100M of volume in two months and grew to 170,000 daily users.</li>
@@ -256,14 +257,20 @@
     <div class="card">
       <h3>MeKnow</h3>
       <span class="tag">A personal AI on your phone · In development · First version public as WeKnow</span>
-      <p>A personal AI that lives on your phone. It answers from your own notes, calendar and chats with the source and date, checks a bill or a quote before you pay, and keeps anything personal on your own devices. Only a question with nothing private in it goes to a cloud model.</p>
+      <p class="pitch">A personal AI that lives on your phone. It answers from your own notes, calendar and chats with the source and date, checks a bill or a quote before you pay, and keeps anything personal on your own devices.</p>
+      <p>On-device speech and retrieval; a people store and a privacy router decide what stays home; small LoRA-tuned models at home do extraction and tool calls; only a scrubbed question with nothing private in it reaches a cloud model (Claude).</p>
       <ul class="facts">
-        <li>On-device models: Gemini Nano through Chrome&rsquo;s Prompt API, and Apple&rsquo;s on-device foundation model on iPhone, routed by Firebase AI Logic hybrid inference. Apple Vision and tesseract.js read the paper.</li>
-        <li>Built against prompt injection, in the spirit of the dual-LLM pattern and DeepMind&rsquo;s CaMeL: the model only fills a fixed schema, plain code decides, and text inside a document can raise a warning but never clear one.</li>
-        <li>Evaluated: 50 of 50 labelled quotes and bills judged right with 0 leaks of planted names; 10 of 10 photos of printed bills judged right on an iPhone 17 Pro, with no personal detail reaching any model.</li>
+        <li><b>Home model:</b> Qwen3.5-2B as GGUF Q5_K_M on llama.cpp, with four LoRA adapters hot-swapped per request (extraction, tool calling, a memory judge, tone), 22&ndash;28 tokens/s on an M1 MacBook Air. Trained with PEFT LoRA/QLoRA (rank 8, q/k/v/o, answer-only loss) on an 8 GB RTX 3070 Ti, about 5 minutes a run.</li>
+        <li><b>On the iPhone:</b> Breeze-ASR-25 (a Whisper large-v2 fine-tune) in Core ML through WhisperKit on the Neural Engine; EmbeddingGemma-300M (QAT, Q4_0) for retrieval; Qwen3Guard-Gen-0.6B as an on-device safety classifier.</li>
+        <li><b>LoRA lift:</b> extraction F1 from 0.66 (base) to 0.93 on a held-out set; 73 of 82 tool calls with correct arguments.</li>
+        <li><b>Speech:</b> character error rate on code-switched Mandarin and English from 8.1% to 3.2% with a custom vocabulary prompt, at about 330 MB peak memory on an iPhone 17 Pro.</li>
+        <li><b>Memory:</b> a sealed 365-question held-out exam with 0 invented facts, 0 deleted items resurfacing and 0 stale facts shown as current, every answer citing its source and date. On-phone search matched the reference implementation on 730 questions with 0 differences.</li>
+        <li><b>Privacy:</b> 0 private-data leaks to the cloud on the routing suite; any message naming a person the user taught it stays on device, across 99 privacy-gate cases. 1,114 automated tests in the iOS app.</li>
+        <li><b>First version, WeKnow:</b> Gemini Nano through Chrome&rsquo;s Prompt API and Apple&rsquo;s on-device foundation model via Firebase AI Logic hybrid inference. Built against prompt injection in the spirit of the dual-LLM pattern and DeepMind&rsquo;s CaMeL: the model only fills a fixed schema and plain code decides. 50 of 50 labelled quotes and bills judged right with 0 leaks.</li>
       </ul>
+      <p class="proof">All evaluations run on synthetic data, never real personal notes.</p>
       <ul class="links">
-        <li><a href="https://github.com/eric2612115/WeKnow/blob/main/docs/technical-report.md">Technical report</a></li>
+        <li><a href="https://github.com/eric2612115/WeKnow/blob/main/docs/technical-report.md">WeKnow technical report</a></li>
         <li><a href="https://weknow-6092f.web.app">Try WeKnow</a></li>
         <li><a href="https://youtu.be/DyqlkuLOLyg">Video</a></li>
         <li><a href="https://github.com/eric2612115/WeKnow">Code</a></li>
